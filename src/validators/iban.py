@@ -40,6 +40,8 @@ def iban(value: str, /):
     return (
         (
             re.match(r"^[a-z]{2}[0-9]{2}[a-z0-9]{11,30}$", value, re.IGNORECASE | re.ASCII)
+            # The check digits are 98 minus a remainder in the range 0..96.
+            and 2 <= int(value[2:4]) <= 98
             and _mod_check(value)
         )
         if value
